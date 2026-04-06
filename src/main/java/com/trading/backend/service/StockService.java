@@ -1,0 +1,26 @@
+package com.trading.backend.service;
+
+import com.trading.backend.model.Stock;
+import com.trading.backend.provider.StockProvider;
+import org.springframework.stereotype.Service;
+
+import java.util.Collections;
+import java.util.List;
+
+@Service
+public class StockService {
+
+    private final StockProvider stockProvider;
+
+    public StockService(StockProvider stockProvider) {
+        this.stockProvider = stockProvider;
+    }
+
+    public Stock getStock(String symbol) {
+        return stockProvider.getStock(symbol);
+    }
+
+    public List<Stock> compareStocks(List<String> symbols) {
+        return Collections.emptyList();
+    }
+}
