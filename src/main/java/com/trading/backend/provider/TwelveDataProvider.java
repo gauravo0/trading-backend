@@ -44,18 +44,18 @@ public class TwelveDataProvider implements StockProvider{
             System.out.println(response);
 
             if (response == null || response.get("close") == null) {
-                return new Stock(symbol, "Not Found", 0, 0);
+                return new Stock(symbol, "Not Found", "0", 0);
             }
 
             String name = (String) response.get("name");
-            double price = Double.parseDouble((String) response.get("close"));
+            String price = (String) response.get("close");
             double change = Double.parseDouble((String) response.get("percent_change"));
 
-            return new Stock(symbol, name, price, change);
+            return new Stock(symbol, name, "$"+price, change);
 
         } catch (Exception e) {
             e.printStackTrace();
-            return new Stock(symbol, "API Error", 0, 0);
+            return new Stock(symbol, "API Error", "0", 0);
         }
     }
 }
