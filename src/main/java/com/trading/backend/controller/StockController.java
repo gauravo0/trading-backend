@@ -5,6 +5,7 @@ import com.trading.backend.service.StockService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/stocks")
@@ -24,5 +25,10 @@ public class StockController {
     @PostMapping("/compare")
     public List<Stock> compare(@RequestBody List<String> symbols) {
         return stockService.compareStocks(symbols);
+    }
+
+    @GetMapping("/history")
+    public List<Map<String, Object>> getHistory(@RequestParam String symbol) {
+        return stockService.getHistory(symbol);
     }
 }

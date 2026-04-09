@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class StockService {
@@ -22,5 +23,9 @@ public class StockService {
 
     public List<Stock> compareStocks(List<String> symbols) {
         return Collections.emptyList();
+    }
+
+    public List<Map<String, Object>> getHistory(String symbol) {
+        return stockProvider.getHistory(symbol);
     }
 }

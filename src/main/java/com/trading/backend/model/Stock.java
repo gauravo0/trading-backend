@@ -3,10 +3,10 @@ package com.trading.backend.model;
 public class Stock {
     private String symbol;
     private String name;
-    private String price;
+    private Double price;
     private double percentChange;
 
-    public Stock(String symbol, String name, String price, double percentChange) {
+    public Stock(String symbol, String name, Double price, double percentChange) {
         this.symbol = symbol;
         this.name = name;
         this.price = price;
@@ -15,6 +15,6 @@ public class Stock {
 
     public String getSymbol() { return symbol; }
     public String getName() { return name; }
-    public String  getPrice() { return price; }
+    public Double  getPrice() { return price; }
     public double getPercentChange() { return percentChange; }
 }
