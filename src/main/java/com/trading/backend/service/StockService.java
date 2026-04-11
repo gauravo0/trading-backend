@@ -25,7 +25,7 @@ public class StockService {
         return Collections.emptyList();
     }
 
-    public List<Map<String, Object>> getHistory(String symbol) {
-        return stockProvider.getHistory(symbol);
+    public List<Map<String, Object>> getHistory(String symbol, String interval) {
+        return stockProvider.getHistory(symbol, interval);
     }
 }

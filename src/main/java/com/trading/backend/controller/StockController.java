@@ -28,7 +28,7 @@ public class StockController {
     }
 
     @GetMapping("/history")
-    public List<Map<String, Object>> getHistory(@RequestParam String symbol) {
-        return stockService.getHistory(symbol);
+    public List<Map<String, Object>> getHistory(@RequestParam String symbol,@RequestParam(defaultValue = "1day") String interval) {
+        return stockService.getHistory(symbol, interval);
     }
 }
