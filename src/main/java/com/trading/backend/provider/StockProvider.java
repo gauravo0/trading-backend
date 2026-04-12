@@ -7,5 +7,5 @@ import java.util.Map;
 
 public interface StockProvider {
     Stock getStock(String symbol);
-    List<Map<String, Object>> getHistory(String symbol);
+    List<Map<String, Object>> getHistory(String symbol, String interval);
 }

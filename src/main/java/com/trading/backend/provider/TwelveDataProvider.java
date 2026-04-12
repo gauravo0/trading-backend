@@ -63,13 +63,15 @@ public class TwelveDataProvider implements StockProvider{
     }
 
     @Override
-    public List<Map<String, Object>> getHistory(String symbol) {
+    public List<Map<String, Object>> getHistory(String symbol, String interval) {
         try {
             String formattedSymbol = symbol.toUpperCase();
 
-            String url = "https://api.twelvedata.com/time_series?symbol="
-                    + formattedSymbol
-                    + "&interval=1day&outputsize=30&apikey=" + apiKey;
+            String url = "https://api.twelvedata.com/time_series"
+                    + "?symbol=" + formattedSymbol
+                    + "&interval=" + interval
+                    + "&outputsize=30"
+                    + "&apikey=" + apiKey;
 
             Map response = restTemplate.getForObject(url, Map.class);
 
